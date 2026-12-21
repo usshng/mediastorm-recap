@@ -676,7 +676,7 @@ export async function initQA() {
       ctx.lineWidth = 3;
       ctx.lineJoin = 'round';
       ctx.beginPath();
-      ctx.moveTo(X(Rr - 3), -46);
+      ctx.moveTo(X(Rr - 3), -36); // la raíz acaba por debajo del logo
       ctx.lineTo(X(Rr + 26), -4);
       ctx.lineTo(X(Rr + 26), 12);
       ctx.lineTo(X(Rr - 3), -2);
@@ -732,7 +732,8 @@ export async function initQA() {
     ctx.clip(body);
     // El ojo, pegado al cilindro: se estrecha al acercarse al borde. Va por los dos lados.
     if (eye) {
-      for (const a of [roll, roll + Math.PI]) {
+      // girado 45° respecto a las aletas: queda entre dos de ellas y ninguna le pasa por delante
+      for (const a of [roll + Math.PI / 4, roll + Math.PI * 1.25]) {
         const c = Math.cos(a);
         if (c <= 0.05) continue;
         ctx.save();
