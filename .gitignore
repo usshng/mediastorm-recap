@@ -1,0 +1,13 @@
+# Vídeos, renders y capturas de trabajo (3,6 GB)
+video/
+
+# Versiones antiguas guardadas como copia
+*.bak
+
+# macOS y unidades externas
+.DS_Store
+._*
+
+# Herramientas locales
+.claude/
+node_modules/

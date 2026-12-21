@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="referrer" content="no-referrer" />
+    <title>影视飓风 全部视频</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-view="logo">
+    <script>
+      // La vista se fija antes de pintar nada: así al recargar no asoma un instante la portada.
+      (function () {
+        var v = location.hash.slice(1);
+        if (['logo', 'mapa', 'qa', 'family', 'gear'].indexOf(v) >= 0) document.body.dataset.view = v;
+      })();
+    </script>
+    <section id="v-logo" class="view">
+      <canvas id="logo" aria-label="由全部视频封面拼成的影视飓风标志"></canvas>
+      <div id="era" aria-hidden="true">
+        <b id="era-year"></b>
+        <div class="era-stats">
+          <div><strong id="era-n"></strong><span id="era-n-label"></span></div>
+          <div><strong id="era-plays"></strong><span id="era-plays-label"></span></div>
+          <div><strong id="era-total"></strong><span id="era-total-label"></span></div>
+        </div>
+        <div class="era-chart">
+          <div id="era-bars" class="era-bars"></div>
+          <div class="era-axis"><span id="era-y0"></span><span>历年播放</span><span id="era-y1"></span></div>
+        </div>
+        <div class="era-top">
+          <img id="era-top-img" alt="" referrerpolicy="no-referrer" />
+          <div>
+            <span id="era-top-label"></span>
+            <p id="era-top-title"></p>
+            <em id="era-top-plays"></em>
+          </div>
+        </div>
+      </div>
+      <!-- Controles de esta vista en una sola barra: reproducir, orden del centro rojo, buscar -->
+      <div class="dock">
+        <button id="play" class="round" aria-label="播放频道成长历程" title="播放成长历程（空格键）">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path id="play-icon" d="M8 5v14l11-7z" fill="currentColor" /></svg>
+        </button>
+        <div class="sorter">
+          <div class="seg" id="sort" role="group" aria-label="哪些视频排在红色圆心">
+            <button data-s="date" class="on">最新</button>
+            <button data-s="play">播放最多</button>
+            <button data-s="length">时长最长</button>
+          </div>
+        </div>
+        <div class="find">
+          <input id="q" type="search" placeholder="搜索视频" autocomplete="off" />
+          <span class="hits" id="when-count"></span>
+        </div>
+        <div class="time">
+          <span class="edge" id="time-from"></span>
+          <div class="track">
+            <input id="time" type="range" min="0" max="1" value="1" aria-label="日期" />
+            <output class="bubble" id="when-date" for="time"></output>
+          </div>
+          <span class="edge" id="time-to"></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="v-gear" class="view">
+      <div id="gear-wall" class="wall"></div>
+    </section>
+
+    <section id="v-mapa" class="view">
+      <canvas id="map" aria-label="去了一趟系列地图"></canvas>
+      <aside id="trips" class="panel"></aside>
+    </section>
+
+    <section id="v-qa" class="view">
+      <canvas id="qa" aria-label="Q&amp;A 时间线"></canvas>
+      <h2 class="slogan"><img src="assets/slogan.png" alt="無限進步" /></h2>
+      <aside id="qa-list" class="panel"></aside>
+    </section>
+
+    <section id="v-family" class="view">
+      <canvas id="family" aria-label="影视飓风和它的兄弟频道"></canvas>
+    </section>
+
+    <header>
+      <div class="brand">
+        <img src="assets/mask.png" alt="" width="46" height="46" />
+        <div>
+          <h1>
+            <img src="assets/wordmark.png" alt="影视飓风" />
+            <!-- «recap» dibujado con los rasgos del rótulo: trazo grueso, esquinas romas y leve inclinación -->
+            <svg class="recap" viewBox="-16 -2 470 166" role="img" aria-label="recap">
+              <g transform="skewX(-5)" fill="none" stroke="currentColor" stroke-width="20" stroke-linejoin="round">
+                <path d="M12 100V22q0-10 10-10h30" />
+                <path d="M144 40V22q0-10-10-10H94q-10 0-10 10v56q0 10 10 10h50" />
+                <path d="M94 50h60" stroke="#e1001a" />
+                <path d="M240 12h-50q-10 0-10 10v56q0 10 10 10h50" />
+                <path d="M276 12h50q10 0 10 10v78M336 50h-50q-10 0-10 10v18q0 10 10 10h50" />
+                <path d="M372 150V12h50q10 0 10 10v56q0 10-10 10h-50" />
+              </g>
+            </svg>
+          </h1>
+          <span id="status"></span>
+        </div>
+      </div>
+      <nav>
+        <button data-go="logo" class="on">全部视频</button>
+        <button data-go="mapa">去了一趟</button>
+        <button data-go="qa">无限进步</button>
+        <button data-go="gear">器材墙</button>
+        <button data-go="family">飓风宇宙</button>
+        <i class="nav-pill" aria-hidden="true"></i>
+      </nav>
+    </header>
+    <script>
+      // El botón activo del menú también se marca antes de pintar, para que no salte al recargar.
+      (function () {
+        var v = document.body.dataset.view;
+        document.querySelectorAll('nav button').forEach(function (b) {
+          b.classList.toggle('on', b.dataset.go === v);
+        });
+        // la pastilla se coloca ya bajo el botón activo, sin animación en la primera pintura
+        var on = document.querySelector('nav button.on');
+        var pill = document.querySelector('.nav-pill');
+        if (on && pill) {
+          pill.style.width = on.offsetWidth + 'px';
+          pill.style.transform = 'translateX(' + on.offsetLeft + 'px)';
+        }
+      })();
+    </script>
+
+    <div id="card" hidden>
+      <img alt="" referrerpolicy="no-referrer" />
+      <div class="card-body">
+        <p class="card-title"></p>
+        <p class="card-meta"></p>
+        <p class="card-note"></p>
+      </div>
+    </div>
+    <div id="toast" hidden></div>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

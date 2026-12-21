@@ -1,0 +1,13 @@
+{
+  "_": "Hitos del canal para la línea temporal de Q&A. Cada uno apunta a un vídeo (bvid) del que se toman la fecha y la miniatura. followers (en 万) es opcional y añade un punto a la curva de seguidores. El primer vídeo, el más visto y los Q&A se añaden solos.",
+  "milestones": [
+    { "bvid": "BV1cW411f7w9", "label": "搬进全新工作室" },
+    { "bvid": "BV13t411t7P6", "label": "20 万粉丝", "followers": 20 },
+    { "bvid": "BV1YV411y7zv", "label": "打工三年，换新工作室" },
+    { "bvid": "BV1Bb4y1R7WQ", "label": "百大UP主的创业故事" },
+    { "bvid": "BV1NR4y1G7TM", "label": "一年更新 100 期" },
+    { "bvid": "BV1BW4y197vT", "label": "再次搬进新工作室" },
+    { "bvid": "BV17u411E7UK", "label": "创业故事（2）" },
+    { "bvid": "BV1We411z7mo", "label": "全新拍摄棚" }
+  ]
+}
