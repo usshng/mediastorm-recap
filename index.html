@@ -112,7 +112,27 @@
         <button data-go="family">飓风宇宙</button>
         <i class="nav-pill" aria-hidden="true"></i>
       </nav>
+      <button id="about-open" class="about-btn" aria-haspopup="dialog">关于</button>
     </header>
+    <dialog id="about" aria-labelledby="about-title">
+      <button class="about-close" aria-label="关闭">×</button>
+      <p class="about-kicker">非官方粉丝作品</p>
+      <h2 id="about-title">影视飓风 recap</h2>
+      <p>把影视飓风这些年的视频，做成一个可以逛的地方。本页面由粉丝自发制作，与影视飓风官方无关。</p>
+      <dl>
+        <div><dt>制作</dt><dd>书航 <span>shhng</span></dd></div>
+        <div><dt>数据与封面</dt><dd>来自哔哩哔哩，版权归原作者所有</dd></div>
+      </dl>
+      <a href="https://space.bilibili.com/946974" target="_blank" rel="noopener">前往影视飓风的频道</a>
+    </dialog>
+    <script>
+      (function () {
+        var d = document.getElementById('about');
+        document.getElementById('about-open').onclick = function () { d.showModal(); };
+        d.querySelector('.about-close').onclick = function () { d.close(); };
+        d.onclick = function (e) { if (e.target === d) d.close(); }; // clic fuera del panel
+      })();
+    </script>
     <script>
       // El botón activo del menú también se marca antes de pintar, para que no salte al recargar.
       (function () {
